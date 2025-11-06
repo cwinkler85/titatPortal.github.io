@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wheat's Office</title>
+</head>
+<link rel="stylesheet" href="frames.css">
+
+<body>
+<iframe src="" id="frame"></iframe>
+
+<div id="buttons">
+    <button onclick="pause()">⏸</button>
+    <button onclick="play()">▶</button>
+</div>
+
+
+
+
+<!-- Put in links here to preload before the display -->
+<link rel="preload" href="http://10.29.35.126:3000/public-dashboards/fe2505187176447abc39c4816308ba98" as="document"/>
+
+<script>
+    "use strict";
+
+    // Your links:
+    const URLlist = [
+        "https://oru.edu/news/stories/index.php",
+        "https://oru.edu/",
+        "http://10.29.35.126:3000/public-dashboards/fe2505187176447abc39c4816308ba98",
+        "https://oru.edu/"
+    ];
+
+    const iframe = document.getElementById("frame");
+    let index = 0;
+    let intervalTime = 5000; // Change every 5 seconds
+    let intervalId; // To store the interval reference
+
+    function updateFrame() {
+        iframe.src = URLlist[index] + "?t=" + new Date().getTime(); // Adding timestamp to force reload
+        index = (index + 1) % URLlist.length;
+    }
+
+    function startSlideshow() {
+        if (!intervalId) { // Prevent multiple intervals from being set
+            intervalId = setInterval(updateFrame, intervalTime);
+        }
+    }
+
+    function pause() {
+        clearInterval(intervalId);
+        intervalId = null; // Reset the intervalId
+    }
+
+    function play() {
+        updateFrame();
+        startSlideshow();
+    }
+
+    // Start the slideshow initially
+    updateFrame();
+    startSlideshow();
+
+</script>
+</body>
+</html>

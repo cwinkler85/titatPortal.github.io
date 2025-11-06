@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlexSlider Example</title>
+
+    <!-- FlexSlider CSS -->
+    <link rel="stylesheet" href="flexslider.css">
+
+    <!-- jQuery and FlexSlider JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="jquery.flexslider-min.js"></script>
+    <script>src="none-cache-flexslider.js"</script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 80%;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>ORU's Super Computer Titan</h2>
+
+    <!-- FlexSlider Container -->
+    <div class="flexslider">
+        <ul class="slides">
+            <li><img src="https://media.4-paws.org/c/1/7/8/c178dd618346079f9b96edeacc30563b8de72fb4/Molly_006-2829x1886-2726x1886-1920x1328.webp" alt="Orange Cat"></li>
+            <li><img src="https://www.ovrs.com/blog/wp-content/uploads/2021/10/OVRS-Black-Cat-shutterstock_84216661.jpeg" alt="Black Cat" /></li>
+            <li><img src="oru.jpg" alt="ORU Logo"></li>
+            <li><iframe src="https://oru.edu/" width="800" height="800"></iframe></li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        $('.flexslider').flexslider({
+            animation: "fade",       // Change to "slide" for sliding effect
+            animationLoop: true,
+            slideshow: true,
+            slideshowSpeed: 3000,
+            pauseOnHover: true,
+            pauseOnAction:true,
+            controlNav: true,
+            directionNav: true
+        });
+    });
+</script>
+
+</body>
+</html>

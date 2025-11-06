@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hallway TV</title>
+</head>
+<body>
+<iframe src="" width="100%" height="800" id="frame"></iframe>
+<button onclick="pause()">⏸</button>
+<button onclick="play()">▶</button>
+
+<script>
+    "use strict";
+
+    // Your links:
+    const URLlist = [
+        "https://oru.edu/news/stories/index.php",
+        "https://oru.edu/",
+        "https://gracc.opensciencegrid.org/d/000000079/site-summary?orgId=1&var-interval=%24__auto_interval_interval&var-site=ORU%20-%20Computing%20Group&var-type=Payload",
+        "https://oru.edu/"
+    ];
+
+    const iframe = document.getElementById("frame");
+    let index = 0;
+    let intervalTime = 5000; // Change every 5 seconds
+    let intervalId; // To store the interval reference
+
+    function updateFrame() {
+        iframe.src = URLlist[index] + "?t=" + new Date().getTime(); // Adding timestamp to force reload
+        index = (index + 1) % URLlist.length;
+    }
+
+    function startSlideshow() {
+        if (!intervalId) { // Prevent multiple intervals from being set
+            intervalId = setInterval(updateFrame, intervalTime);
+        }
+    }
+
+    function pause() {
+        clearInterval(intervalId);
+        intervalId = null; // Reset the intervalId
+    }
+
+    function play() {
+        updateFrame();
+        startSlideshow();
+    }
+
+    // Start the slideshow initially
+    updateFrame();
+    startSlideshow();
+
+</script>
+</body>
+</html>

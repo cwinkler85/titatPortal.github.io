@@ -1,0 +1,67 @@
+.header {
+    text-align: center;
+    background: #041E41;
+    color: #cfa85e;
+    font-family: "Kairos", "Saira", "Bebas Neue", sans-serif;
+}
+
+img {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+.column {
+    float: left;
+}
+
+.column p {
+    text-align: center;
+    font-family: "Courier New", Courier, monospace;
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 15px;
+        font-size: 20px;
+    }
+
+    img {
+        width: 300px;
+    }
+
+    .column {
+        width: 100%;
+    }
+}
+
+@media (min-width: 481px) {
+    .header {
+        padding: 15px;
+        font-size: 20px;
+    }
+
+    img {
+        width: 300px;
+    }
+
+    .column {
+        width: 100%;
+    }
+}
+
+@media (min-width: 769px) {
+    .header {
+        padding: 15px;
+        font-size: 20px;
+    }
+
+    img {
+        width: 300px;
+    }
+
+    .column {
+        float: left;
+        width: 50%;
+    }
+
+}
